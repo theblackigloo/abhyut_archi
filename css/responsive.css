@@ -1,0 +1,48 @@
+/* Responsive layer: phones and touch screens. Loaded after each page's own styles. */
+
+/* Mobile menu (button and overlay are created by js/site.js) */
+.mbtn{display:none;background:none;border:0;padding:12px;margin:-12px;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;z-index:4}
+.mbtn i{display:block;width:26px;height:1.5px;background:currentColor;margin:7px 0;transition:transform .3s ease,opacity .2s}
+.mov{position:fixed;inset:0;z-index:200;background:#FFFFFF;color:#111111;display:flex;flex-direction:column;box-sizing:border-box;
+  padding:calc(22px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));
+  opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s;overflow-y:auto}
+.mov.open{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .3s ease}
+.mov .mtop{display:flex;align-items:center;justify-content:space-between;min-height:60px}
+.mov .mx{background:none;border:0;padding:12px;margin:-12px;color:inherit;cursor:pointer;width:50px;height:50px;position:relative;-webkit-tap-highlight-color:transparent}
+.mov .mx i{position:absolute;left:12px;top:24px;width:26px;height:1.5px;background:currentColor}
+.mov .mx i:first-child{transform:rotate(45deg)}.mov .mx i:last-child{transform:rotate(-45deg)}
+.mov .mlinks{display:flex;flex-direction:column;margin-top:clamp(24px,8vh,64px)}
+.mov .mlinks a{text-decoration:none;font-size:clamp(26px,8vw,36px);font-weight:300;letter-spacing:.1em;text-transform:uppercase;padding:16px 0;border-bottom:1px solid rgba(0,0,0,.1);display:flex;justify-content:space-between;align-items:center}
+.mov .mlinks a.on{color:#4B5A2A}
+.mov .mfoot{margin-top:auto;padding-top:36px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.mov .mfoot a{text-decoration:none}
+.mov .mfoot .cap{color:#7A7A7A;margin-bottom:6px}
+html.menu-open .wa{display:none}
+
+@media (max-width:720px){
+  nav.mnav{display:none !important}
+  .mbtn{display:block}
+
+  /* desktop-sized section spacing, tightened for phones */
+  [style*="padding-top:150px"],[style*="padding-top:140px"],[style*="padding-top:130px"],[style*="padding-top:120px"],[style*="padding-top:110px"]{padding-top:64px !important}
+  [style*="padding-bottom:150px"],[style*="padding-bottom:140px"],[style*="padding-bottom:130px"],[style*="padding-bottom:120px"],[style*="padding-bottom:110px"]{padding-bottom:64px !important}
+  [style*="padding-top:96px"],[style*="padding-top:88px"],[style*="padding-top:80px"]{padding-top:52px !important}
+  [style*="padding-bottom:96px"],[style*="padding-bottom:90px"],[style*="padding-bottom:88px"],[style*="padding-bottom:80px"]{padding-bottom:48px !important}
+  [style*="gap:56px"]{gap:36px !important}
+  [style*="gap:48px 80px"],[style*="gap:32px 80px"]{gap:24px 32px !important}
+}
+
+@media (max-width:480px){
+  h1{font-size:clamp(25px,8.4vw,36px) !important;letter-spacing:.04em !important}
+  .wa{height:50px;padding:0 13px;border-radius:25px}
+  .wa svg{width:24px;height:24px}
+  .lk,.cap,.nl{letter-spacing:.22em}
+}
+
+/* Touch screens have no hover: show project titles all the time */
+@media (hover:none){
+  .pj .veil{opacity:1;background:linear-gradient(180deg,rgba(10,10,10,0) 40%,rgba(10,10,10,.62) 100%);padding:20px}
+  .pj:hover img,.det:hover img{transform:none}
+  .wa:hover{gap:0;padding:0 15px;background:#1F8A4C}.wa:hover span{max-width:0}
+  .lk:hover{opacity:1}
+}
