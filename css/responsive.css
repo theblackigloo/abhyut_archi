@@ -46,3 +46,8 @@ html.menu-open .wa{display:none}
   .wa:hover{gap:0;padding:0 15px;background:#1F8A4C}.wa:hover span{max-width:0}
   .lk:hover{opacity:1}
 }
+
+/* Project galleries: a photo alone in its row is centred and sized so the whole photo fits on screen.
+   Each .solo sets --r (photo width / height) inline. */
+.solo{align-self:center;width:min(100%,calc(72vh * var(--r,1.333)))}
+@media (min-width:721px){.solo{max-width:72%}}
