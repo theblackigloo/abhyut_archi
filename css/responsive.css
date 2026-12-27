@@ -47,7 +47,13 @@ html.menu-open .wa{display:none}
   .lk:hover{opacity:1}
 }
 
-/* Project galleries: a photo alone in its row is centred and sized so the whole photo fits on screen.
-   Each .solo sets --r (photo width / height) inline. */
-.solo{align-self:center;width:min(100%,calc(72vh * var(--r,1.333)))}
-@media (min-width:721px){.solo{max-width:72%}}
+/* Project galleries: every row holds two photos of a similar shape (three when the count is odd).
+   Each .ph sets --r (photo width / height) inline, so a row fills the width at one height, uncropped. */
+.prow{display:flex;gap:10px}
+.ph{flex:calc(var(--r) * 100) 1 0;min-width:0;aspect-ratio:var(--r);background:#EDEDED;overflow:hidden;border-radius:20px;corner-shape:squircle}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:720px){
+  .prow.wide{flex-direction:column}
+  .prow.wide .ph{flex:none}
+  .ph{border-radius:12px}
+}
