@@ -5,7 +5,7 @@ Plain static website (HTML, CSS, JavaScript and images). No build step is needed
 ## Pages
 - `index.html` — Home
 - `projects.html` — all projects; each project is in `projects/`
-- `3d.html` — 3D visualisation
+- `upcoming.html` — upcoming designs, shown as 3D renders (old `/3d` links redirect here)
 - `studio.html` — the studio and Ar. Vishal Sorathiya
 - `contact.html` — contact details and FAQ
 

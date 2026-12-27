@@ -1,4 +1,8 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/3d", "destination": "/upcoming", "permanent": true },
+    { "source": "/3d.html", "destination": "/upcoming", "permanent": true }
+  ]
 }
